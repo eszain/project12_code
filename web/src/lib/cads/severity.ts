@@ -1,7 +1,7 @@
 // What each severity means and what an operator should do about it (G7, G8, F1).
 // The bands are read from CONFIG so the legend, the badges and the alerts always agree.
 
-import { formatPercent } from "./analyze";
+import { formatOdds } from "./analyze";
 import { CONFIG, type Severity } from "./store";
 
 export interface SeverityBand {
@@ -16,7 +16,7 @@ export interface SeverityBand {
   basis: string;
 }
 
-const oneIn = (pc: number) => formatPercent(pc);
+const oneIn = (pc: number) => formatOdds(pc);
 
 export function severityBands(): SeverityBand[] {
   return [
@@ -45,7 +45,7 @@ export function severityBands(): SeverityBand[] {
       severity: "ZERO",
       range: "Pc too small to measure (the CDM reports 0)",
       action: "No action",
-      meaning: "The CDM reports a chance too small to measure. The true chance is never exactly zero, but it is less than 0.0000001%, so the pass is safe.",
+      meaning: "The CDM reports a chance too small to measure. The true chance is never exactly zero, but it is less than 1 in 1,000,000,000, so the pass is safe.",
       basis: "Source value is below the reporting limit.",
     },
     {

@@ -38,9 +38,9 @@ describe("risk analysis in the event summary card", () => {
       const text = screen.getByLabelText("Risk analysis").textContent!;
       // Rating, trend, confidence and time to TCA.
       expect(panel.getByText("Action")).toBeTruthy();
-      expect(panel.getByText("0.039%", { selector: "strong" })).toBeTruthy();
+      expect(panel.getByText("1 in 2,571", { selector: "strong" })).toBeTruthy();
       expect(text).toContain("Rising");
-      expect(text).toContain("0.018% → 0.039%");
+      expect(text).toContain("1 in 5,528 → 1 in 2,571");
       expect(panel.getByText("0.5σ", { selector: "strong" })).toBeTruthy();
       expect(text).toContain("62 m miss / 117 m 1σ · low confidence");
       expect(panel.getByText("15.7 h")).toBeTruthy();
@@ -67,6 +67,6 @@ describe("risk analysis in the event summary card", () => {
     render(<EventSummaryCard event={clear} analysis={analyzeEvent(clear, now)} now={now} selected onSelect={() => {}} view="operator" />);
     const panel = screen.getByLabelText("Risk analysis");
     expect(within(panel).getByText("Clear")).toBeTruthy();
-    expect(panel.textContent).toContain("Not generated: Pc below the 0.01% maneuver-study threshold");
+    expect(panel.textContent).toContain("Not generated: Pc below the 1 in 10,000 maneuver-study threshold");
   });
 });

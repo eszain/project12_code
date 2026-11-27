@@ -4,12 +4,12 @@
 // time to TCA, the radial separation, the three Pc methods as bars, and the maneuver summary. The numbers come from
 // riskData() in risk-checks.ts. Advisory: severity comes only from the CDM's Pc.
 
-import { formatPercent } from "@/lib/cads/analyze";
+import { PC_FLOOR, formatOdds } from "@/lib/cads/analyze";
 import { burnText, fmtM, fmtRatio, riskData, type RiskData } from "@/lib/cads/risk-checks";
 import { CONFIG, type CdmEvent } from "@/lib/cads/store";
 import "./risk-panel.css";
 
-// Probability bars use a log scale from 0.0000001% (1e-9) to 100%.
+// Probability bars use a log scale from 1 in 1,000,000,000 (1e-9) to 1 in 1.
 const LOW_EXP = -9;
 const HIGH_EXP = 0;
 const along = (pc: number) => Math.min(100, Math.max(0, (100 * (Math.log10(Math.max(pc, 10 ** LOW_EXP)) - LOW_EXP)) / (HIGH_EXP - LOW_EXP)));
@@ -38,7 +38,9 @@ function Trend({ d }: { d: RiskData }) {
     <div className={`risk-tile edge-${tone}`}>
       <span className="risk-label">Pc trend</span>
       <strong className={`risk-big text-${tone}`}><span aria-hidden="true">{arrow}</span> {word}</strong>
-      <span className="risk-note">{d.previousPc === null || d.change === null ? "No earlier value to compare" : `${formatPercent(d.previousPc)} → ${formatPercent(d.pc)}`}</span>
+      <span className="risk-note">
+        {d.previousPc === null || d.change === null ? "No earlier value to compare" : <><span className="risk-nowrap">{formatOdds(d.previousPc)}</span> → <span className="risk-nowrap">{formatOdds(d.pc)}</span></>}
+      </span>
       {d.history.length > 1 && (
         <span className="risk-history" aria-hidden="true">
           {d.history.map((pc, i) => <span key={i} style={{ height: `${pc === null ? 0 : Math.max(8, along(pc))}%` }} />)}
@@ -67,9 +69,9 @@ export function RiskAnalysisPanel({ event, now }: { event: CdmEvent; now: number
         {/* 1. Collision chance against the limits */}
         <div className={`risk-tile edge-${tone}`}>
           <span className="risk-label">Collision chance (CDM)</span>
-          <strong className={`risk-big text-${tone}`}>{d.pc === null ? "No Pc" : formatPercent(d.pc)}</strong>
+          <strong className={`risk-big text-${tone}${d.pc !== null && d.pc < PC_FLOOR ? " is-long" : ""}`}>{d.pc === null ? "No Pc" : formatOdds(d.pc)}</strong>
           {d.pc !== null && <PcBar pc={d.pc} tone={tone} />}
-          <span className="risk-note">Watch {formatPercent(CONFIG.pcWatch)} · Action {formatPercent(CONFIG.pcAction)}</span>
+          <span className="risk-note"><span className="risk-nowrap">Watch {formatOdds(CONFIG.pcWatch)}</span> · <span className="risk-nowrap">Action {formatOdds(CONFIG.pcAction)}</span></span>
         </div>
 
         {/* 2. Trend */}
@@ -123,7 +125,7 @@ export function RiskAnalysisPanel({ event, now }: { event: CdmEvent; now: number
                 <div key={method.name} className={method === e.worst ? "risk-row is-worst" : "risk-row"}>
                   <span className="risk-method">{method.name}{method.note ? <small>{method.note}</small> : null}</span>
                   <PcBar pc={method.pc} tone={method === e.worst ? e.zone : "grey"} />
-                  <span className="risk-value">{formatPercent(method.pc)}{method === e.worst && <em>worst</em>}</span>
+                  <span className="risk-value">{formatOdds(method.pc)}{method === e.worst && <em>worst</em>}</span>
                 </div>
               ))}
             </div>
@@ -144,7 +146,7 @@ export function RiskAnalysisPanel({ event, now }: { event: CdmEvent; now: number
               <div><strong>{burnText(half)}</strong><span>at TCA−{half.leadTimeH.toFixed(1)} h (½ orbit)</span></div>
               {cheapest && cheapest !== half && <div><strong>{burnText(cheapest)}</strong><span>at TCA−{cheapest.leadTimeH} h</span></div>}
             </div>
-            <span className="risk-note">Δv to reach {formatPercent(space.lines[0].targetPc)}. Graphs: Specialist tab.</span>
+            <span className="risk-note">Δv to reach {formatOdds(space.lines[0].targetPc)}. Graphs: Specialist tab.</span>
           </>
         ) : <span className="risk-note">{space.available ? "" : space.reason}</span>}
       </div>

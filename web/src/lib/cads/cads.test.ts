@@ -1,7 +1,7 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it, vi } from "vitest";
-import { analyzeEvent, formatDistance, missComponentsM, phoneSummary, formatPercent, formatSpeed } from "./analyze";
+import { analyzeEvent, formatDistance, missComponentsM, phoneSummary, formatOdds, formatSpeed } from "./analyze";
 import { groupMessages } from "./correlation";
 import { SCALE_NOTE, generateScaleDocs, loadDemoDocuments, sortByCreation } from "./demo";
 import { tradeStudy } from "./maneuver";
@@ -304,8 +304,8 @@ it("keeps the same event groups when CDMs arrive in any order", () => {
     expect(action.why.some((w) => w.includes("The Math in Simple Terms"))).toBe(true);
     expect(action.why.some((w) => w.includes("ACTION — High Collision Danger"))).toBe(true);
     expect(action.why.some((w) => w.includes("uncertainty cloud"))).toBe(true);
-    expect(action.why.some((w) => w.includes("0.01%"))).toBe(true);
-    expect(action.why.some((w) => w.includes("0.039%"))).toBe(true);
+    expect(action.why.some((w) => w.includes("1 in 10,000"))).toBe(true);
+    expect(action.why.some((w) => w.includes("1 in 2,571"))).toBe(true);
     expect(action.why.some((w) => w.includes("Flyby Timing"))).toBe(true);
     expect(action.why.some((w) => w.includes("Risk Trend"))).toBe(true);
 
@@ -313,25 +313,25 @@ it("keeps the same event groups when CDMs arrive in any order", () => {
     expect(zero.why.some((w) => w.includes("too small to measure"))).toBe(true);
     expect(zero.why.some((w) => w.includes("barely overlap"))).toBe(true);
     expect(zero.why.join(" ")).not.toContain(" 0%");
-    expect(action.why.join(" ")).not.toMatch(/1 in [0-9]|source Pc|E-0/);
+    expect(action.why.join(" ")).not.toMatch(/[0-9]%|source Pc|E-0/);
   });
 
-  it("shows every probability as a percentage, and never as zero", () => {
-    expect(formatPercent(3.888786e-4)).toBe("0.039%");
-    expect(formatPercent(1.809048e-4)).toBe("0.018%");
-    expect(formatPercent(1e-4)).toBe("0.01%"); // the action level
-    expect(formatPercent(1e-7)).toBe("0.00001%"); // the watch level
-    expect(formatPercent(1.009416e-6)).toBe("0.0001%");
-    expect(formatPercent(2.885737e-8)).toBe("0.0000029%");
-    expect(formatPercent(7.665263e-9)).toBe("0.00000077%");
-    expect(formatPercent(0.05)).toBe("5%");
-    expect(formatPercent(0.123)).toBe("12%");
-    expect(formatPercent(1)).toBe("100%");
-    expect(formatPercent(null)).toBe("not provided");
+  it("shows every probability as 1 in N, and never as zero", () => {
+    expect(formatOdds(3.888786e-4)).toBe("1 in 2,571");
+    expect(formatOdds(1.809048e-4)).toBe("1 in 5,528");
+    expect(formatOdds(1e-4)).toBe("1 in 10,000"); // the action level
+    expect(formatOdds(1e-7)).toBe("1 in 10,000,000"); // the watch level
+    expect(formatOdds(1.009416e-6)).toBe("1 in 991,000");
+    expect(formatOdds(2.885737e-8)).toBe("1 in 34,700,000");
+    expect(formatOdds(7.665263e-9)).toBe("1 in 130,000,000");
+    expect(formatOdds(0.05)).toBe("1 in 20");
+    expect(formatOdds(0.7)).toBe("1 in 1.4");
+    expect(formatOdds(1)).toBe("1 in 1");
+    expect(formatOdds(null)).toBe("not provided");
     // A CDM Pc of exactly 0, or anything below the floor, reads as a very small chance, not zero.
-    for (const tiny of [0, 1e-30, 9.99e-10, 6.12e-12]) expect(formatPercent(tiny)).toBe("< 0.0000001%");
-    expect(formatPercent(1e-9)).toBe("0.0000001%");
-    for (const v of [0, 1e-30, 1e-9, 7.665263e-9, 1e-6, 3.888786e-4, 0.05, 1]) expect(formatPercent(v)).not.toMatch(/^0(\.0+)?%$|1 in|e-/i);
+    for (const tiny of [0, 1e-30, 9.99e-10, 6.12e-12]) expect(formatOdds(tiny)).toBe("< 1 in 1,000,000,000");
+    expect(formatOdds(1e-9)).toBe("1 in 1,000,000,000");
+    for (const v of [0, 1e-30, 1e-9, 7.665263e-9, 1e-6, 3.888786e-4, 0.05, 1]) expect(formatOdds(v)).not.toMatch(/%|1 in 0$|e[-+]/i);
     expect(formatDistance(62)).toContain("football field");
     expect(formatSpeed(12793)).toContain("Mach");
   });
@@ -599,14 +599,14 @@ describe("operator phone summary (C1)", () => {
     const x = c();
     const text = phoneSummary(x, x.tca - 13 * H);
     expect(text).toContain("closest approach in 13.0 hours");
-    expect(text).toContain(`collision chance ${formatPercent(x.pc)}`);
+    expect(text).toContain(`collision chance ${formatOdds(x.pc)}`);
     expect(text).toContain(x.sat1.name ?? x.sat1.designator);
     expect(text).toContain(x.sat2.name ?? x.sat2.designator);
   });
   it("says so when the pass is over, and handles a zero or missing Pc", () => {
     const x = c();
     expect(phoneSummary(x, x.tca + 2 * H)).toContain("closest approach was 2.0 hours ago");
-    expect(phoneSummary({ ...x, pc: 0 }, x.tca)).toContain("collision chance < 0.0000001%");
+    expect(phoneSummary({ ...x, pc: 0 }, x.tca)).toContain("collision chance < 1 in 1,000,000,000");
     expect(phoneSummary({ ...x, pc: null }, x.tca)).toContain("collision chance not provided");
   });
   it("marks a debris object", () => {
@@ -642,8 +642,8 @@ describe("severity bands and action labels (G7, G8)", () => {
   });
   it("states the limits from CONFIG in plain words, so the legend cannot drift from the rating", () => {
     const [action, watch] = severityBands();
-    expect(action.range).toBe("Pc of 0.01% or higher");
-    expect(watch.range).toBe("Pc from 0.00001% up to 0.01%");
+    expect(action.range).toBe("Pc of 1 in 10,000 or higher");
+    expect(watch.range).toBe("Pc from 1 in 10,000,000 up to 1 in 10,000");
   });
   it("gives every severity an action label, and only ACTION asks for a maneuver", () => {
     expect(actionLabel("ACTION")).toMatch(/maneuver/i);

@@ -1,6 +1,6 @@
 "use client";
 
-import { formatPercent, missComponentsM, phoneSummary, type EventAnalysis } from "@/lib/cads/analyze";
+import { formatOdds, missComponentsM, phoneSummary, type EventAnalysis } from "@/lib/cads/analyze";
 import type { NormalizedCdm, ObjectInfo } from "@/lib/cads/parser";
 import { lastObservations, positionSigmasM, type LastObservation } from "@/lib/cads/quality";
 import { CONFIG, latestRevision, type CdmEvent } from "@/lib/cads/store";
@@ -130,7 +130,7 @@ export function EventSummaryCard({
           </Metric>
           <Metric label="Miss distance">{fmtM(c.missDistanceM)}</Metric>
           <Metric label="Collision chance (Pc)">
-            {c.pc === null ? <span className="ops-row-label">not provided</span> : formatPercent(c.pc)}
+            {c.pc === null ? <span className="ops-row-label">not provided</span> : formatOdds(c.pc)}
           </Metric>
       </dl>
       {analysis && <RiskAnalysisPanel event={event} now={now} />}

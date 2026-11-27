@@ -17,6 +17,7 @@ import {
 
 import { Button } from "@/components/animate-ui/components/buttons/button";
 import { Input } from "@/components/ui/input";
+import { formatOdds } from "@/lib/cads/odds";
 
 import type {
   AlertRule,
@@ -380,7 +381,7 @@ export function RuleEditor({
                       <p className="mt-1 text-xs text-muted-foreground">
                         {[
                           rule.pcMin !== null
-                            ? `Pc ≥ ${rule.pcMin}`
+                            ? `Pc ${formatOdds(rule.pcMin)} or higher`
                             : null,
                           rule.missDistanceMaxM !== null
                             ? `Miss distance ≤ ${rule.missDistanceMaxM} m`

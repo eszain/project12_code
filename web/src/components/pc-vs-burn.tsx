@@ -4,15 +4,15 @@
 // the chart shows the probability for each direction, with the three target levels as dashed lines. A study only.
 
 import { useMemo, useState } from "react";
-import { formatPercent } from "@/lib/cads/analyze";
+import { formatOdds } from "@/lib/cads/analyze";
 import { pcVsBurn, type ManeuverSpace } from "@/lib/cads/maneuver-space";
 import type { NormalizedCdm } from "@/lib/cads/parser";
 
 const W = 560;
 const H = 260;
-const PAD = { l: 108, r: 20, t: 16, b: 52 };
+const PAD = { l: 132, r: 20, t: 16, b: 52 };
 const COLORS = ["var(--cyan)", "#ffc56e", "#c9a6ff", "#6ee7a8"];
-const FLOOR_EXP = -9; // probabilities below 0.0000001% are drawn on the bottom line
+const FLOOR_EXP = -9; // chances below 1 in 1,000,000,000 are drawn on the bottom line
 
 type Space = Extract<ManeuverSpace, { available: true }>;
 
@@ -60,14 +60,14 @@ export function PcVsBurn({ cdm, space }: { cdm: NormalizedCdm; space: Space }) {
         {yTicks.map((e) => (
           <g key={e}>
             <line x1={PAD.l} x2={W - PAD.r} y1={py(10 ** e)} y2={py(10 ** e)} className="chart-grid" strokeDasharray="3 3" />
-            <text x={PAD.l - 8} y={py(10 ** e) + 4} textAnchor="end" className="chart-label">{formatPercent(10 ** e)}</text>
+            <text x={PAD.l - 8} y={py(10 ** e) + 4} textAnchor="end" className="chart-label">{formatOdds(10 ** e)}</text>
           </g>
         ))}
         {/* Labels sit under each line at the left, where the curves are still above the targets. */}
         {targets.map((t) => (
           <g key={t}>
             <line x1={PAD.l} x2={W - PAD.r} y1={py(t)} y2={py(t)} className="chart-threshold" strokeDasharray="6 4" />
-            <text x={PAD.l + 6} y={py(t) + 13} textAnchor="start" className="chart-threshold-label">target {formatPercent(t)}</text>
+            <text x={PAD.l + 6} y={py(t) + 13} textAnchor="start" className="chart-threshold-label">target {formatOdds(t)}</text>
           </g>
         ))}
         {xTicks.map((dv) => (
@@ -97,7 +97,7 @@ export function PcVsBurn({ cdm, space }: { cdm: NormalizedCdm; space: Space }) {
             <tr key={i}>
               <td>{(curves[0].points[i].dvMs * 100).toFixed(2)}</td>
               {curves.map((c) => (
-                <td key={c.direction}>{formatPercent(c.points[i].pc)} <small>({Math.round(c.points[i].missDistanceM)} m)</small></td>
+                <td key={c.direction}>{formatOdds(c.points[i].pc)} <small>({Math.round(c.points[i].missDistanceM)} m)</small></td>
               ))}
             </tr>
           ))}

@@ -1,7 +1,7 @@
 // Risk analysis checks, shown after "Run risk analysis" (issue #9: the numbers behind the specialist view).
 //
 // Seven checks on the latest CDM of an event:
-//   1. Pc level           Pc from the CDM against the action level and the watch level, as percentages
+//   1. Pc level           Pc from the CDM against the action level and the watch level, written "1 in N"
 //   2. Pc trend           this CDM's Pc compared with the previous CDM's Pc
 //   3. Miss / σ           miss distance / combined position 1σ along the miss direction
 //   4. Time to TCA        TCA - now
@@ -10,7 +10,7 @@
 //   7. Maneuver options   smallest burn to reach the action level, only for events at the action level (maneuver-space.ts)
 // The severity itself still comes only from the CDM's Pc; these checks add context for the operator.
 
-import { formatPercent, missComponentsM } from "./analyze";
+import { formatOdds, missComponentsM } from "./analyze";
 import { missVsUncertainty } from "./details";
 import { maneuverOptionSpace, type OptionPoint } from "./maneuver-space";
 import { expandedPc } from "./pc-methods";
@@ -26,8 +26,8 @@ export interface RiskCheck {
 
 export const fmtM = (m: number) => (m >= 10000 ? `${(m / 1000).toFixed(1)} km` : `${Math.round(m).toLocaleString("en-US")} m`);
 export const fmtRatio = (r: number) => (r >= 10 ? r.toFixed(0) : r.toFixed(1));
-/** Pc as a percentage. It is never "0": a very small or zero Pc reads "< 0.0000001%". */
-const odds = (pc: number | null) => formatPercent(pc);
+/** Pc as "1 in N". It is never zero: a very small or zero Pc reads "< 1 in 1,000,000,000". */
+const odds = (pc: number | null) => formatOdds(pc);
 /** A burn as text: size and direction, or why there is none. */
 export const burnText = (p: OptionPoint) => (p.dvMs === null ? "not reachable (> 1 m/s)" : p.dvMs === 0 ? "no burn needed" : `${(p.dvMs * 100).toFixed(2)} cm/s ${p.direction}`);
 

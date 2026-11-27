@@ -7,6 +7,8 @@
 .risk-label { color: var(--site-muted); font-size: .6rem; letter-spacing: .12em; text-transform: uppercase; }
 .risk-big { color: #eef7ff; font-size: 1.35rem; font-weight: 700; line-height: 1.2; overflow-wrap: anywhere; }
 .risk-note { color: #b8cbdc; font-size: .72rem; line-height: 1.45; }
+.risk-big.is-long { font-size: 1.05rem; }
+.risk-nowrap { white-space: nowrap; }
 .risk-note b { color: #eef7ff; }
 
 .risk-chip { border: 1px solid currentColor; border-radius: 999px; font-size: .62rem; font-weight: 700; letter-spacing: .04em; padding: 3px 9px; white-space: nowrap; }
@@ -39,7 +41,7 @@
 .risk-history span:last-child { opacity: 1; }
 
 .risk-methods { display: grid; gap: 10px; margin: 2px 0; }
-.risk-row { align-items: center; display: grid; gap: 10px; grid-template-columns: 7.5rem 1fr 6.5rem; }
+.risk-row { align-items: center; display: grid; gap: 10px; grid-template-columns: 7rem minmax(2rem, 1fr) 8.5rem; }
 .risk-method { color: #dcecf7; font-size: .74rem; }
 .risk-method small { color: var(--site-muted); display: block; font-size: .62rem; }
 .risk-value { color: #dcecf7; font-size: .76rem; font-variant-numeric: tabular-nums; text-align: right; }

@@ -43,11 +43,11 @@ describe("collision chance after a burn", () => {
     const { container } = render(<PcVsBurn cdm={cdm} space={space} />);
     const group = within(screen.getByRole("group", { name: "Collision chance after a burn" }));
     expect(container.querySelectorAll("polyline")).toHaveLength(2);
-    expect(group.getByText("target 0.01%")).toBeTruthy();
+    expect(group.getByText("target 1 in 10,000")).toBeTruthy();
     expect(group.getByText("Burn size, Δv (cm/s)")).toBeTruthy();
     const table = group.getByLabelText("Collision chance for each burn");
     expect(table.querySelectorAll("tbody tr")).toHaveLength(6);
-    expect(table.textContent).toContain("0.039% (62 m)"); // no burn: the CDM's chance and miss
+    expect(table.textContent).toContain("1 in 2,571 (62 m)"); // no burn: the CDM's chance and miss
 
     const before = table.textContent;
     const button = group.getByRole("button", { name: "48 h" });

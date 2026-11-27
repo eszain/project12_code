@@ -497,7 +497,7 @@ export const INCREMENTS: { version: string; tag: string; date: string; sprint: s
     date: "Nov 27, 2026",
     sprint: "Sprint 5",
     title: "3D view, real data and CSA's Nov 13 feedback",
-    delivered: ["3D replay of the closest approach with CesiumJS, drawn from two-body orbit positions", "Charts first, then the 2D player and the 3D view; real hours before closest approach on the axes", "30 real events from the ESA Collision Avoidance Challenge, 18 at the action level", "Three Pc methods with green, yellow and red zones, and a burn-size study for close events", "Demo users that see only their subscribed satellites; acknowledged notifications with swappable mock handlers", "Every probability shown as a percentage, never as zero"],
+    delivered: ["3D replay of the closest approach with CesiumJS, drawn from two-body orbit positions", "Charts first, then the 2D player and the 3D view; real hours before closest approach on the axes", "30 real events from the ESA Collision Avoidance Challenge, 18 at the action level", "Three Pc methods with green, yellow and red zones, and a burn-size study for close events", "Demo users that see only their subscribed satellites; acknowledged notifications with swappable mock handlers", "Every probability shown as 1 in N, never as zero"],
     evidence: "Issues #26 to #31, one per team member; pull requests #32 to #43",
   },
 ];
@@ -881,7 +881,7 @@ export const COSTS: { sprint: string; hours: number; labour: string; hosting: st
 
 export const UDL: { principle: string; action: string; built: string; req: string; status: Status }[] = [
   { principle: "1. Equitable use", action: "Keyboard navigation, screen-reader labels, accessible contrast", built: "Regions, tables and charts have labels and text descriptions. No WCAG audit yet.", req: "NFR07", status: "partial" },
-  { principle: "2. Flexibility in use", action: "Separate operator and specialist views", built: "Both views are built; 'one in N' and percentage forms of Pc.", req: "AC01, AC02", status: "met" },
+  { principle: "2. Flexibility in use", action: "Separate operator and specialist views", built: "Both views are built; Pc is written as 'one in N'.", req: "AC01, AC02", status: "met" },
   { principle: "3. Simple and intuitive use", action: "No unexplained jargon; clear status badges; consistent layout", built: "Plain-language verdicts and explanation; severity legend says what to do.", req: "NFR06", status: "met" },
   { principle: "4. Perceptible information", action: "Urgency shown by icon and text, not colour alone", built: "Severity is always a word (ACTION, WATCH, LOW). Warnings are written out.", req: "NFR07", status: "met" },
   { principle: "5. Tolerance for error", action: "Confirm before closing events or changing alerts; clear errors", built: "Import report lists every rejected file with reasons. Archive can be undone. Mute needs a reason.", req: "AC03, NFR05", status: "partial" },
@@ -899,7 +899,7 @@ export const SDGS: { goal: string; dimension: string; action: string; evidence: 
 export const SAFETY: { topic: string; risk: string; mitigation: string }[] = [
   { topic: "Safety", risk: "Software acts on a spacecraft without a person deciding.", mitigation: "CADS is decision support only. It never issues a command, and the interface and every alert message say so." },
   { topic: "Over-trust", risk: "An unvalidated number is treated as authoritative.", mitigation: "Severity comes only from the source Pc. Recalculated values are labelled experimental and never replace it." },
-  { topic: "Misreading", risk: "A Pc of zero is read as 'no risk'.", mitigation: "Zero is shown as 'less than 0.0000001%' and has its own ZERO severity." },
+  { topic: "Misreading", risk: "A Pc of zero is read as 'no risk'.", mitigation: "Zero is shown as 'less than 1 in 1,000,000,000' and has its own ZERO severity." },
   { topic: "Privacy", risk: "One organization sees another's satellite data.", mitigation: "The web app keeps all data in the browser tab. Organization isolation is designed for R2 (AC04, B26)." },
   { topic: "Security", risk: "Credentials leak through the repository.", mitigation: ".env is git-ignored; the demo needs no credentials; original CSA sample files are not committed." },
   { topic: "Data licensing", risk: "Restricted Space-Track data is redistributed.", mitigation: "Sample CDMs are rebuilt from the report or synthetic, with provenance documented." },
