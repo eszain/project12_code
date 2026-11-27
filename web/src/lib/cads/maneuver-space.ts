@@ -101,3 +101,35 @@ function compute(cdm: NormalizedCdm, { leadHours = DEFAULT_LEAD_HOURS, targets =
     return { available: false, reason: (e as Error).message };
   }
 }
+
+export interface BurnEffect {
+  dvMs: number;
+  pc: number;
+  missDistanceM: number;
+}
+
+export interface BurnCurve {
+  direction: string;
+  points: BurnEffect[];
+}
+
+/** Unit vectors in the primary's radial / in-track / cross-track axes, named as in maneuver.ts. */
+const DIRECTIONS: Record<string, [number, number, number]> = {
+  "+in-track": [0, 1, 0], "-in-track": [0, -1, 0],
+  "+radial": [1, 0, 0], "-radial": [-1, 0, 0],
+  "+cross-track": [0, 0, 1], "-cross-track": [0, 0, -1],
+};
+
+/**
+ * How the collision probability changes with the size of a single burn done `leadTimeH` hours before TCA (asked for
+ * by CSA). One curve per direction, from no burn up to `maxDvMs`. Uses tradeStudy() in maneuver.ts. A study only.
+ */
+export function pcVsBurn(cdm: NormalizedCdm, leadTimeH: number, maxDvMs: number, directions = ["+in-track", "-in-track"], steps = 40, spacecraft = DEFAULT_SPACECRAFT): BurnCurve[] {
+  const sizes = Array.from({ length: steps + 1 }, (_, i) => (maxDvMs * i) / steps);
+  return directions.map((direction) => {
+    const unit = DIRECTIONS[direction];
+    const candidates = sizes.map((dv) => ({ label: `${direction} ${dv}`, dvRtnMs: [unit[0] * dv, unit[1] * dv, unit[2] * dv] as [number, number, number], leadTimeH }));
+    const study = tradeStudy(cdm, candidates, spacecraft, CONFIG.pcAction, CONFIG.defaultHbrM);
+    return { direction, points: study.candidates.map((c, i) => ({ dvMs: sizes[i], pc: c.pc, missDistanceM: c.missDistanceM })) };
+  });
+}

@@ -9,6 +9,8 @@ import { useEffect, useState } from "react";
 import { formatPercent } from "@/lib/cads/analyze";
 import { maneuverOptionSpace, type IsoLine, type ManeuverSpace } from "@/lib/cads/maneuver-space";
 import type { NormalizedCdm } from "@/lib/cads/parser";
+import { PcVsBurn } from "./pc-vs-burn";
+import "./risk-panel.css";
 
 const W = 560;
 const H = 250;
@@ -111,6 +113,7 @@ export function ManeuverOptions({ cdm }: { cdm: NormalizedCdm }) {
       <div className="ops-row ops-row-label">
         The lines are not straight: how much a burn moves the satellite depends on where in its orbit it happens, so the smallest burn rises and falls with the lead time.
       </div>
+      <PcVsBurn cdm={cdm} space={space} />
       <div className="ops-row ops-row-label">
         Assumed spacecraft: {space.spacecraft.massKg} kg, Isp {space.spacecraft.ispS} s (to be confirmed with CSA). {space.limitations[0]}
       </div>
