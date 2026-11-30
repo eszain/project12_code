@@ -1,0 +1,73 @@
+/* Risk analysis panel and the burn-effect graph. Colours follow site.css (--cyan, --site-muted). */
+.risk-panel { container-type: inline-size; display: grid; gap: 8px; grid-template-columns: minmax(0, 1fr); }
+.risk-head { align-items: center; display: flex; gap: 8px; justify-content: space-between; }
+.risk-grid { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr)); }
+.risk-tile, .risk-card { background: rgba(5, 15, 27, .6); border: 1px solid rgba(151, 218, 255, .12); border-radius: 8px; display: grid; gap: 6px; min-width: 0; padding: 10px 12px; }
+.risk-tile { align-content: start; border-left-width: 4px; }
+.risk-label { color: var(--site-muted); font-size: .6rem; letter-spacing: .12em; text-transform: uppercase; }
+.risk-big { color: #eef7ff; font-size: 1.35rem; font-weight: 700; line-height: 1.2; overflow-wrap: anywhere; }
+.risk-note { color: #b8cbdc; font-size: .72rem; line-height: 1.45; }
+.risk-big.is-long { font-size: 1.05rem; }
+.risk-nowrap { white-space: nowrap; }
+.risk-note b { color: #eef7ff; }
+
+.risk-chip { border: 1px solid currentColor; border-radius: 999px; font-size: .62rem; font-weight: 700; letter-spacing: .04em; padding: 3px 9px; white-space: nowrap; }
+.risk-chip.tone-red { background: rgba(255, 106, 90, .16); color: #ff8f80; }
+.risk-chip.tone-yellow { background: rgba(255, 197, 110, .16); color: #ffcf7d; }
+.risk-chip.tone-green { background: rgba(110, 231, 168, .14); color: #7ff0b4; }
+.risk-chip.tone-grey { background: rgba(160, 180, 200, .12); color: #b8cbdc; }
+.risk-tile.edge-red { border-left-color: #ff6a5a; }
+.risk-tile.edge-yellow { border-left-color: #ffc56e; }
+.risk-tile.edge-green { border-left-color: #6ee7a8; }
+.risk-tile.edge-grey { border-left-color: #6b7f93; }
+.risk-tile.edge-cyan { border-left-color: var(--cyan); }
+.text-red { color: #ff8f80; }
+.text-yellow { color: #ffcf7d; }
+.text-green { color: #7ff0b4; }
+.text-grey { color: #cbd9e6; }
+
+.risk-bar { background: rgba(151, 218, 255, .1); border-radius: 4px; display: block; height: 8px; position: relative; }
+.risk-fill { border-radius: 4px; display: block; height: 100%; }
+.risk-fill.tone-red { background: #ff6a5a; }
+.risk-fill.tone-yellow { background: #ffc56e; }
+.risk-fill.tone-green { background: #6ee7a8; }
+.risk-fill.tone-grey { background: #6f93ad; }
+.risk-mark { border-left: 2px dashed #e6eef7; bottom: -3px; position: absolute; top: -3px; }
+.risk-mark.is-watch { border-color: #ffc56e; }
+.risk-mark.is-action { border-color: #ff8f80; }
+
+.risk-history { align-items: end; display: flex; gap: 3px; height: 22px; }
+.risk-history span { background: var(--cyan); border-radius: 2px 2px 0 0; opacity: .55; width: 14px; }
+.risk-history span:last-child { opacity: 1; }
+
+.risk-methods { display: grid; gap: 10px; margin: 2px 0; }
+.risk-row { align-items: center; display: grid; gap: 10px; grid-template-columns: 7rem minmax(2rem, 1fr) 8.5rem; }
+.risk-method { color: #dcecf7; font-size: .74rem; }
+.risk-method small { color: var(--site-muted); display: block; font-size: .62rem; }
+.risk-value { color: #dcecf7; font-size: .76rem; font-variant-numeric: tabular-nums; text-align: right; }
+.risk-value em { color: #ffcf7d; display: block; font-size: .58rem; font-style: normal; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.risk-row.is-worst .risk-method, .risk-row.is-worst .risk-value { color: #fff; font-weight: 700; }
+
+/* Narrow panels (phones): the bar goes under the method name and its value. */
+@container (max-width: 320px) {
+  .risk-row { grid-template-columns: 1fr auto; row-gap: 4px; }
+  .risk-row .risk-bar { grid-column: 1 / -1; order: 1; }
+}
+
+.risk-burns { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(min(10rem, 100%), 1fr)); }
+.risk-burns div { background: rgba(110, 224, 255, .08); border-radius: 6px; display: grid; gap: 2px; padding: 8px 10px; }
+.risk-burns strong { color: #eef7ff; font-size: .95rem; }
+.risk-burns span { color: var(--site-muted); font-size: .66rem; }
+
+.burn-effect { display: grid; gap: 8px; margin-top: 10px; }
+.burn-leads { align-items: center; display: flex; flex-wrap: wrap; font-size: .72rem; gap: 6px; }
+.burn-leads .ops-row-label { flex-basis: 100%; }
+.burn-lead { background: transparent; border: 1px solid rgba(110, 224, 255, .35); border-radius: 999px; color: #dcecf7; cursor: pointer; font: inherit; padding: 3px 10px; }
+.burn-lead[aria-pressed="true"] { background: var(--cyan); color: #04101c; font-weight: 700; }
+.burn-lead:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.burn-legend { color: #dcecf7; display: flex; flex-wrap: wrap; font-size: .72rem; gap: 14px; }
+.burn-legend i { border-radius: 2px; display: inline-block; height: 4px; margin-right: 6px; vertical-align: middle; width: 20px; }
+.risk-table { border-collapse: collapse; color: #dcecf7; font-size: .72rem; font-variant-numeric: tabular-nums; width: 100%; }
+.risk-table th, .risk-table td { border-bottom: 1px solid rgba(151, 218, 255, .12); padding: 5px 6px; text-align: left; }
+.risk-table th { color: var(--site-muted); font-weight: 600; }
+.risk-table small { color: var(--site-muted); }

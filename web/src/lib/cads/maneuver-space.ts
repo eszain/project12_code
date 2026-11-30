@@ -9,7 +9,7 @@
 // action level), so no time is spent on events that will not need a maneuver.
 // Built on tradeStudy() in maneuver.ts. A study only: CADS never commands a spacecraft.
 
-import { formatPercent } from "./analyze";
+import { formatOdds } from "./analyze";
 import { ASSUMPTIONS, LIMITATIONS, tradeStudy, type Spacecraft } from "./maneuver";
 import type { NormalizedCdm } from "./parser";
 import { CONFIG } from "./store";
@@ -74,7 +74,7 @@ export function maneuverOptionSpace(cdm: NormalizedCdm, opts: ManeuverSpaceOptio
 function compute(cdm: NormalizedCdm, { leadHours = DEFAULT_LEAD_HOURS, targets = DEFAULT_TARGETS, minPc = CONFIG.pcAction, spacecraft = DEFAULT_SPACECRAFT }: ManeuverSpaceOptions): ManeuverSpace {
   // 1. Gate: only when the CDM's own Pc is at or above the study level.
   if (cdm.pc === null) return { available: false, reason: "The CDM has no collision probability." };
-  if (cdm.pc < minPc) return { available: false, reason: `Not generated: Pc below the ${formatPercent(minPc)} maneuver-study threshold` };
+  if (cdm.pc < minPc) return { available: false, reason: `Not generated: Pc below the ${formatOdds(minPc)} maneuver-study threshold` };
 
   try {
     // 2. Orbit period from the primary's orbit; add the half-orbit lead time to the list.
@@ -100,4 +100,36 @@ function compute(cdm: NormalizedCdm, { leadHours = DEFAULT_LEAD_HOURS, targets =
     // 4. For example a CDM without the orbit data the burn model needs.
     return { available: false, reason: (e as Error).message };
   }
+}
+
+export interface BurnEffect {
+  dvMs: number;
+  pc: number;
+  missDistanceM: number;
+}
+
+export interface BurnCurve {
+  direction: string;
+  points: BurnEffect[];
+}
+
+/** Unit vectors in the primary's radial / in-track / cross-track axes, named as in maneuver.ts. */
+const DIRECTIONS: Record<string, [number, number, number]> = {
+  "+in-track": [0, 1, 0], "-in-track": [0, -1, 0],
+  "+radial": [1, 0, 0], "-radial": [-1, 0, 0],
+  "+cross-track": [0, 0, 1], "-cross-track": [0, 0, -1],
+};
+
+/**
+ * How the collision probability changes with the size of a single burn done `leadTimeH` hours before TCA (asked for
+ * by CSA). One curve per direction, from no burn up to `maxDvMs`. Uses tradeStudy() in maneuver.ts. A study only.
+ */
+export function pcVsBurn(cdm: NormalizedCdm, leadTimeH: number, maxDvMs: number, directions = ["+in-track", "-in-track"], steps = 40, spacecraft = DEFAULT_SPACECRAFT): BurnCurve[] {
+  const sizes = Array.from({ length: steps + 1 }, (_, i) => (maxDvMs * i) / steps);
+  return directions.map((direction) => {
+    const unit = DIRECTIONS[direction];
+    const candidates = sizes.map((dv) => ({ label: `${direction} ${dv}`, dvRtnMs: [unit[0] * dv, unit[1] * dv, unit[2] * dv] as [number, number, number], leadTimeH }));
+    const study = tradeStudy(cdm, candidates, spacecraft, CONFIG.pcAction, CONFIG.defaultHbrM);
+    return { direction, points: study.candidates.map((c, i) => ({ dvMs: sizes[i], pc: c.pc, missDistanceM: c.missDistanceM })) };
+  });
 }

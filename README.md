@@ -24,7 +24,7 @@ Live demo: https://project12-code.vercel.app (also https://project12code.vercel.
 - **Risk analysis:** three Pc methods (Foster, Chan and an expanded-covariance worst case) with a green / yellow / red zone, a radial-separation check, and a chart of the smallest burn against lead time. The burn study only runs for close events, and is labelled a study, never a command.
 - **Users:** a demo user switcher (Admin, CSA operator, Test operator). Each user sees only the events of their subscribed satellites. These are mock users, not real login.
 - **Notifications:** acknowledge a notification (who, when, a note), and choose per rule where it is recorded: in-app, mock webhook or mock email. Nothing is ever sent outside the browser.
-- **Percentages only:** every probability is a percentage, and none is ever shown as zero: a very small or zero Pc reads "< 0.0000001%". The original CDM text is in **View original CDM**.
+- **One way to write Pc:** every probability is shown as "1 in N", and none is ever shown as zero: a very small or zero Pc reads "< 1 in 1,000,000,000". The original CDM text is in **View original CDM**.
 
 From v0.3: the near-miss player with its "What if they hit? (imaginary)" burst, the two sidebars (data and events on the left, event details on the right), alert rules with an outbox, the risk checks, and a session that survives a refresh (IndexedDB in your browser; **Reset** clears it).
 

@@ -1,6 +1,7 @@
 // In-memory event repository + alert evaluation (browser only; nothing is persisted or sent anywhere).
 // Port of cads/ingest.py and cads/alerts/rules.py. A page refresh or Reset clears everything.
 
+import { formatOdds } from "./odds";
 import { correlate, pairKey } from "./correlation";
 import { NormalizedCdm, parseDocument } from "./parser";
 import { hoursBetween, isoZ } from "./time";
@@ -141,8 +142,8 @@ export function evaluateRule(rule: AlertRule, cdm: NormalizedCdm): { matches: bo
   const reasons: string[] = [];
   if (rule.pcMin !== null) {
     if (cdm.pc === null) return { matches: false, reasons: ["source Pc not provided"] };
-    if (cdm.pc < rule.pcMin) return { matches: false, reasons: [`Pc ${cdm.pcRaw} < ${rule.pcMin.toExponential(0)}`] };
-    reasons.push(`Pc ${cdm.pcRaw} >= ${rule.pcMin.toExponential(0)}`);
+    if (cdm.pc < rule.pcMin) return { matches: false, reasons: [`Pc ${formatOdds(cdm.pc)}, below ${formatOdds(rule.pcMin)}`] };
+    reasons.push(`Pc ${formatOdds(cdm.pc)}, at or above ${formatOdds(rule.pcMin)}`);
   }
   if (rule.missDistanceMaxM !== null) {
     if (cdm.missDistanceM > rule.missDistanceMaxM) return { matches: false, reasons: [`miss distance ${cdm.missDistanceM.toFixed(1)} m > ${rule.missDistanceMaxM} m`] };

@@ -191,7 +191,7 @@ export function useCadsSession(
       !(snapshot.ruleChanges?.length)
     ) {
       store.addRule({
-        name: "Pc >= 1e-4 (CSA action level)",
+        name: "Pc of 1 in 10,000 or higher (CSA action level)",
         pcMin: CONFIG.pcAction,
         missDistanceMaxM: null,
         hoursToTcaMax: null,
