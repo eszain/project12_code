@@ -82,7 +82,7 @@ export function MuteSnoozeSheet({
                 <p className="text-xs">Resumes: {new Date(currentPause.resumeAt).toLocaleString()}</p>
               )}
               <button type="button" onClick={resume}
-                className="flex items-center gap-2 rounded-md bg-sky-700 px-3 py-2 text-sm text-white">
+                className="flex items-center gap-2 rounded-md bg-primary px-3 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/85">
                 <BellRing className="size-4" /> Resume notifications
               </button>
             </section>
@@ -91,11 +91,11 @@ export function MuteSnoozeSheet({
             <h3 className="font-semibold">Pause notifications</h3>
             <div className="grid grid-cols-2 gap-2" role="group" aria-label="Notification mode">
               <button type="button" aria-pressed={mode === "mute"} onClick={() => setMode("mute")}
-                className={`flex items-center justify-center gap-2 rounded-lg border p-3 text-sm ${mode === "mute" ? "border-sky-500 bg-sky-500/10" : ""}`}>
+                className={`flex items-center justify-center gap-2 rounded-lg border p-3 text-sm transition-colors ${mode === "mute" ? "border-foreground bg-accent text-foreground" : "border-border text-muted-foreground hover:text-foreground"}`}>
                 <BellOff className="size-4" /> Mute
               </button>
               <button type="button" aria-pressed={mode === "snooze"} onClick={() => setMode("snooze")}
-                className={`flex items-center justify-center gap-2 rounded-lg border p-3 text-sm ${mode === "snooze" ? "border-sky-500 bg-sky-500/10" : ""}`}>
+                className={`flex items-center justify-center gap-2 rounded-lg border p-3 text-sm transition-colors ${mode === "snooze" ? "border-foreground bg-accent text-foreground" : "border-border text-muted-foreground hover:text-foreground"}`}>
                 <Clock3 className="size-4" /> Snooze
               </button>
             </div>
@@ -124,7 +124,7 @@ export function MuteSnoozeSheet({
                 className="w-full rounded-md border bg-background p-2" placeholder="Why are notifications being paused?" />
             </label>
             {error && <p role="alert" className="text-sm text-red-500">{error}</p>}
-            <button type="submit" className="w-full rounded-md bg-sky-700 p-2 text-sm text-white">
+            <button type="submit" className="w-full rounded-md bg-primary p-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/85">
               {mode === "mute" ? "Mute notifications" : "Snooze notifications"}
             </button>
           </form>
