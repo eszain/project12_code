@@ -88,7 +88,7 @@ export const CRITERIA: Criterion[] = [
     weight: 20,
     excellent: "Working increment or credible demonstration; current architecture/UML and implementation evidence match the as-built system.",
     claims: [
-      { asks: "Working increment or credible demonstration", evidence: "Five tagged releases since Nov 6. v0.4 is live on Vercel and can be demonstrated during the visit.", status: "met" },
+      { asks: "Working increment or credible demonstration", evidence: "Six tagged releases since Nov 6. v0.5 is live on Vercel and can be demonstrated during the visit.", status: "met" },
       { asks: "Current architecture and UML", evidence: "As-built component, class, sequence and state diagrams, drawn from the code on Nov 13. PlantUML sources are in docs/diagrams.", status: "met" },
       { asks: "Match the as-built system", evidence: "A design-against-built table lists every place where the system differs from the proposed design in Progress Report 1, and why.", status: "met" },
       { asks: "Implementation evidence", evidence: "Each increment is linked to its Git tag and pull requests. Automated tests cover the domain logic.", status: "met" },
@@ -500,6 +500,15 @@ export const INCREMENTS: { version: string; tag: string; date: string; sprint: s
     delivered: ["3D replay of the closest approach with CesiumJS, drawn from two-body orbit positions", "Charts first, then the 2D player and the 3D view; real hours before closest approach on the axes", "30 real events from the ESA Collision Avoidance Challenge, 18 at the action level", "Three Pc methods with green, yellow and red zones, and a burn-size study for close events", "Demo users that see only their subscribed satellites; acknowledged notifications with swappable mock handlers", "Every probability shown as a percentage, never as zero"],
     evidence: "Issues #26 to #31, one per team member; pull requests #32 to #43",
   },
+  {
+    version: "v0.5",
+    tag: "v0.5",
+    date: "Nov 30, 2026",
+    sprint: "Sprint 5",
+    title: "Animate UI landing page, orbital carousel, GSAP grayscale globe and monochrome console",
+    delivered: ["Animate UI landing page with section anchors, 9-card 3D orbital carousel, 4-stage workflow tabs, dataset/boundary overview and FAQ accordion", "GSAP-animated monochrome 3D Earth visualization in the hero", "Monochrome Operator Site palette and Outfit typography across / and /dashboard"],
+    evidence: "Pull request #46",
+  },
 ];
 
 export const DEMO_STEPS: string[] = [
@@ -677,7 +686,7 @@ export const CM: { item: string; rule: string; evidence: string; status: Status 
   { item: "Repository", rule: "One shared Git repository for code, fixtures, diagrams and docs.", evidence: "github.com/eszain/project12_code, 77 commits from 6 members.", status: "met" },
   { item: "Branches", rule: "feature/USxx-short-description, fix/issue-description, release/vX.Y.", evidence: "feature/ and fix/ branches are in use. Some early branches do not follow the pattern.", status: "partial" },
   { item: "Merge rules", rule: "No direct commits to main; one approving review; passing tests; clean secret scan.", evidence: "15 pull requests, 13 merged. Reviews are not recorded on GitHub and main is not protected.", status: "partial" },
-  { item: "Versioning", rule: "A tag for every release.", evidence: "v0.1-nov6, v0.2-nov11, v0.2.5, v0.3-beta, v0.4, with frozen branches for the demo versions.", status: "met" },
+  { item: "Versioning", rule: "A tag for every release.", evidence: "v0.1-nov6, v0.2-nov11, v0.2.5, v0.3-beta, v0.4, v0.5, with frozen branches for the demo versions.", status: "met" },
   { item: "Secrets", rule: "Settings and credentials in environment variables, never in the repository.", evidence: ".env is git-ignored and .env.example documents the settings. The web app needs no credentials.", status: "met" },
   { item: "Data provenance", rule: "Synthetic fixtures are clearly separated from source data.", evidence: "fixtures/reconstructed and fixtures/synthetic, each described in PROVENANCE.md.", status: "met" },
 ];

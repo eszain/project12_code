@@ -26,6 +26,7 @@ afterEach(() => {
 it("landing page shows the headline, the 3D scene slot, capabilities, and links to the dashboard and other pages", () => {
   render(<Home />);
   expect(screen.getByRole("heading", { level: 1 }).textContent).toContain("Collision Risk");
+  expect(screen.getByLabelText("Version 0.5").textContent).toBe("v0.5");
   const globeStage = screen.getByTestId("earth").parentElement!;
   expect(globeStage.getAttribute("data-globe-grayscale")).toBe("true");
   expect(globeStage.style.filter).toContain("grayscale(1)");

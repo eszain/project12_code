@@ -336,7 +336,7 @@ function handleUserChange(userId: string) {
               <span className="group-data-[collapsible=icon]:hidden">CADS</span>
             </Link>
             <span className="rounded-md border border-border bg-accent/60 px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground group-data-[collapsible=icon]:hidden">
-              v0.4
+              v0.5
             </span>
           </div>
 

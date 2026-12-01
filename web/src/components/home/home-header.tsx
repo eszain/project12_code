@@ -62,8 +62,8 @@ export function HomeHeader() {
               <FullLogo />
             </motion.div>
           )}
-          <span className="rounded-md border border-border bg-accent/70 px-1.5 py-0.5 font-mono text-[11px] font-medium text-muted-foreground" aria-label="Version 0.4">
-            v0.4
+          <span className="rounded-md border border-border bg-accent/70 px-1.5 py-0.5 font-mono text-[11px] font-medium text-muted-foreground" aria-label="Version 0.5">
+            v0.5
           </span>
           <span className="hidden border-l border-border pl-3 text-xs leading-tight text-muted-foreground xl:inline-block">
             Collision Avoidance

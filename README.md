@@ -17,6 +17,11 @@ The page starts empty (the database is wiped on every start; set `CADS_PERSIST=t
 
 Live demo: https://project12-code.vercel.app (also https://project12code.vercel.app)
 
+**Version 0.5.** New since v0.4:
+- **Landing page (`/`):** rebuilt with Animate UI primitives (`Tabs`, `Accordion`, `Highlight`, `Tooltip`, `Checkbox`, `Button`), a 9-card 3D orbital capability carousel around `CadsMark`, a 4-stage interactive workflow walkthrough, explicit project boundaries and bundled dataset summary, a Capstone roadmap & FAQ, and top-nav section anchors.
+- **GSAP grayscale 3D Earth:** monochrome Three.js globe shader, orbital rings, and GSAP entrance animation on `/`.
+- **Operator Site (`/dashboard`):** unified monochrome dark palette and Outfit typography across `/` and `/dashboard`, with all landing CTAs renamed to **Operator Site**.
+
 **Version 0.4.** New since v0.3, from the CSA meeting on Nov 13:
 - **3D view** under the near-miss player (CesiumJS, offline imagery, no token): both objects on Earth, a dashed gap line, and a replay from 10 s before the closest approach to 10 s after, slowing as they pass. Close-up and whole-Earth cameras. Positions come from a two-body orbit propagation of each object's CDM state vector.
 - **Centre layout:** Pc and miss-distance charts first (real hours before closest approach on the x-axis, with the action and watch levels), then the 2D player, then the 3D view.
@@ -32,8 +37,8 @@ Still experimental, and to confirm with CSA: the recalculated Pc has not been va
 
 | Route | What it shows |
 |---|---|
-| `/` | Landing page: 3D Earth with orbits, feature overview, **Open Dashboard** |
-| `/dashboard` | The visual dashboard (v0.4): data and event list on the left; charts, near-miss player and 3D view in the centre; event details on the right |
+| `/` | Landing page: GSAP grayscale 3D Earth, orbital capabilities carousel, workflow walkthrough, **Operator Site** |
+| `/dashboard` | The Operator Site visual dashboard (v0.5): data and event list on the left; charts, near-miss player and 3D view in the centre; event details on the right |
 | `/old-dashboard` | The v0.2.5 console: Operator / Specialist views, CDM history and trend charts, plain-language explanation |
 | `/site-visit` | Evidence for the Fall Agile Site Visit rubric, one section per criterion, with the as-built architecture and UML diagrams (sources in `docs/diagrams`) |
 | `/events`, `/analysis`, `/alerts` | Placeholder pages for planned features |

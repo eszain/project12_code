@@ -76,7 +76,7 @@ export const WORKFLOW_STAGES: readonly WorkflowStage[] = [
       "Risk Analysis pairs three experimental 2D Pc methods (Foster, Chan, and a 0.5x–3x expanded-covariance worst case) with a radial-separation check, a burn trade study, a 2D pass player, and a CesiumJS 3D orbital replay.",
     mechanism:
       "The 3D view propagates each CDM state vector ±10 s around closest approach, while the 2D player and charts trace hours before TCA.",
-    panelTitle: "Risk & pass replay · v0.4",
+    panelTitle: "Risk & pass replay · v0.5",
     panelTag: "Experimental study",
     rows: [
       { label: "2D Pc methods", value: "Foster · Chan · 0.5x–3x covariance" },
@@ -138,7 +138,7 @@ export const SYSTEM_BOUNDARIES: readonly string[] = [
   "Decision support only: CADS reads and explains conjunction data; it never generates or sends spacecraft commands.",
   "Source-first severity: alert bands always follow the source Pc in the CDM rather than unvalidated recalculations.",
   "Experimental math labelled: Foster, Chan, 0.5x–3x covariance checks, and burn studies are marked experimental pending NASA CARA validation.",
-  "Browser-local state: v0.4 uses IndexedDB and three mock operator profiles; real login and PostgreSQL persistence belong to R2.",
+  "Browser-local state: v0.5 uses IndexedDB and three mock operator profiles; real login and PostgreSQL persistence belong to R2.",
 ] as const;
 
 export interface ReleaseMilestone {
@@ -150,7 +150,7 @@ export interface ReleaseMilestone {
 
 export const CAPSTONE_RELEASES: readonly ReleaseMilestone[] = [
   { id: "R0", name: "Discovery and design", when: "Fall 2026", status: "Done" },
-  { id: "R1", name: "Fall MVP (v0.4)", when: "Nov–Dec 2026", status: "Active" },
+  { id: "R1", name: "Fall MVP (v0.5)", when: "Nov–Dec 2026", status: "Active" },
   { id: "R2", name: "NASA CARA checks & auth", when: "Jan–Feb 2027", status: "Planned" },
   { id: "R3", name: "Integrated beta", when: "Mar–Apr 2027", status: "Planned" },
   { id: "R4", name: "Final CSA handover", when: "By Apr 29, 2027", status: "Target" },
@@ -183,7 +183,7 @@ export const PROJECT_FAQS: readonly FaqEntry[] = [
   },
   {
     id: "roadmap",
-    question: "What comes next between v0.4 and Capstone Day?",
+    question: "What comes next between v0.5 and Capstone Day?",
     answer:
       "Release R2 validates CADS 2D Pc outputs against NASA CARA SDK test cases and adds authenticated accounts, organizations, and API protection on the Python/PostgreSQL backend ahead of R3 beta and R4 handover by April 29, 2027.",
   },
