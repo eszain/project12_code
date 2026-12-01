@@ -211,7 +211,7 @@ export function OutboxSheet({
                     <button
                       type="button"
                       onClick={() => deliver(entry.id)}
-                      className="rounded-md bg-sky-700 px-3 py-2 text-xs font-medium text-white hover:bg-sky-600"
+                      className="rounded-md bg-primary px-3 py-2 text-xs font-medium text-primary-foreground transition-colors hover:bg-primary/85"
                     >
                       Deliver
                     </button>
@@ -221,7 +221,7 @@ export function OutboxSheet({
                     <button
                       type="button"
                       onClick={() => retry(entry.id)}
-                      className="rounded-md bg-sky-700 px-3 py-2 text-xs font-medium text-white hover:bg-sky-600"
+                      className="rounded-md bg-primary px-3 py-2 text-xs font-medium text-primary-foreground transition-colors hover:bg-primary/85"
                     >
                       Retry
                     </button>

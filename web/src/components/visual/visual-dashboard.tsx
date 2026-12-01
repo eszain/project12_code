@@ -1,6 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { motion } from "motion/react";
 import {
   Bell,
   BellOff,
@@ -13,6 +15,8 @@ import {
   SlidersHorizontal,
   Send,
 } from "lucide-react";
+import { CadsMark } from "@/components/home/logo";
+import { ease } from "@/components/home/motion-tokens";
 
 import {
   Sidebar,
@@ -121,7 +125,7 @@ function EventRow({
         onClick={onSelect}
         tooltip={title}
         aria-label={`Select ${title}. Severity ${severityLabel[severity]}. Closest approach ${tca}.`}
-        className="!h-9 !w-full !rounded-lg !px-2 data-[active=true]:!bg-[#193247]"
+        className="!h-9 !w-full !rounded-lg !px-2 data-[active=true]:!bg-accent data-[active=true]:!text-foreground"
       >
         <div className="grid w-full min-w-0 grid-cols-[8px_minmax(0,1fr)_16px_48px] items-center gap-x-2">
           <span
@@ -130,7 +134,7 @@ function EventRow({
           />
 
           <span
-            className="min-w-0 truncate text-left text-xs text-white"
+            className="min-w-0 truncate text-left text-xs text-foreground"
             title={title}
           >
             {title}
@@ -139,19 +143,19 @@ function EventRow({
           <span className="flex items-center justify-center">
             {paused ? (
               <BellOff
-                className="size-3.5 text-slate-400"
+                className="size-3.5 text-muted-foreground"
                 aria-label="Notifications paused"
               />
             ) : alertCount > 0 ? (
               <Bell
-                className="size-3.5 text-amber-500"
+                className="size-3.5 text-amber-400"
                 aria-label={`${alertCount} alerts fired`}
                 data-testid={`event-alert-${event.id}`}
               />
             ) : null}
           </span>
 
-          <span className="whitespace-nowrap text-right text-[10px] tabular-nums text-sky-100">
+          <span className="whitespace-nowrap text-right font-mono text-[10px] tabular-nums text-muted-foreground">
             {tca}
           </span>
         </div>
@@ -326,10 +330,20 @@ function handleUserChange(userId: string) {
         aria-label="Data and events"
       >
         <SidebarContent className="p-3">
-  <UserSwitcher
-  selectedUserId={selectedUserId}
-  onUserChange={handleUserChange}
-/>
+          <div className="flex items-center justify-between border-b border-border/70 px-2 pt-0.5 pb-3 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0">
+            <Link href="/" aria-label="CADS overview" className="flex items-center gap-2 text-sm font-medium tracking-tight !text-foreground">
+              <CadsMark className="size-4 shrink-0" />
+              <span className="group-data-[collapsible=icon]:hidden">CADS</span>
+            </Link>
+            <span className="rounded-md border border-border bg-accent/60 px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground group-data-[collapsible=icon]:hidden">
+              v0.5
+            </span>
+          </div>
+
+          <UserSwitcher
+            selectedUserId={selectedUserId}
+            onUserChange={handleUserChange}
+          />
 
   <SidebarGroup>
             <div className="flex items-center justify-between gap-2">
@@ -498,13 +512,13 @@ function handleUserChange(userId: string) {
             </p>
           </SidebarGroup>
 
-          <SidebarGroup className="mt-3 rounded-xl bg-[#0B1B30] !p-3">
+          <SidebarGroup className="mt-3 rounded-xl border border-border bg-background/70 !p-3">
             <div className="mb-3 flex items-center justify-between">
-              <span className="text-xs font-medium text-slate-300">
+              <span className="text-xs font-medium text-muted-foreground">
                 Conjunction events
               </span>
 
-              <span className="text-xs text-white">
+              <span className="rounded-md bg-accent px-1.5 py-0.5 font-mono text-[11px] text-foreground">
                 {subscribedEvents.length}
               </span>
             </div>
@@ -585,18 +599,26 @@ function handleUserChange(userId: string) {
             </div>
 
             {!event || !current ? (
-              <div className="cads-player-empty">
-                <div>
-                  <p className="font-medium text-sky-100">Select a conjunction event to inspect its pass.</p>
-                  <p className="mt-2 text-sm">The centre will show collision probability history, miss-distance history, the 2D conjunction replay, and a 3D conjunction visualization.</p>
+              <div className="cads-player-empty rounded-2xl bg-accent/60 p-1">
+                <div className="flex min-h-[55vh] w-full flex-col items-center justify-center rounded-xl border border-dashed border-border bg-background bg-[radial-gradient(var(--color-border)_1px,transparent_1px)] [background-size:18px_18px] px-6 py-12 text-center">
+                  <CadsMark className="mb-4 size-10 text-muted-foreground/70" />
+                  <p className="text-base font-medium text-foreground">Select a conjunction event to inspect its pass.</p>
+                  <p className="mt-2 max-w-md text-sm text-muted-foreground">The centre will show collision probability history, miss-distance history, the 2D conjunction replay, and a 3D conjunction visualization.</p>
                 </div>
               </div>
             ) : (
-              <div data-testid="selected-player" className="cads-centre-stack">
+              <motion.div
+                key={event.id}
+                data-testid="selected-player"
+                initial={{ opacity: 0, y: 10, filter: "blur(6px)" }}
+                animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                transition={{ duration: 0.35, ease: ease.out }}
+                className="cads-centre-stack"
+              >
                 <CdmHistory event={event} chartsOnly />
                 <ConjunctionPlayer key={`${event.id}-${current.messageKey}`} event={event} />
                 <ConjunctionGlobe key={`globe-${event.id}-${current.messageKey}`} event={event} />
-              </div>
+              </motion.div>
             )}
           </main>
 
@@ -608,14 +630,14 @@ function handleUserChange(userId: string) {
             <SidebarContent className="cads-details-content">
               <div className="cads-details-header">
                 <div>
-                  <p className="text-xs uppercase tracking-widest text-slate-400">
+                  <p className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
                     Selected event
                   </p>
 
                   <h2
                     ref={detailsHeading}
                     tabIndex={-1}
-                    className="text-lg font-semibold outline-none"
+                    className="text-lg font-medium tracking-tight outline-none"
                   >
                     {event
                       ? eventTitle(event)
@@ -632,7 +654,7 @@ function handleUserChange(userId: string) {
                 <button
                   type="button"
                   onClick={() => setPauseOpen(true)}
-                  className="mx-4 flex items-center gap-2 rounded-lg border px-3 py-2 text-sm"
+                  className="mx-4 flex items-center gap-2 rounded-lg border border-border bg-accent/50 px-3 py-2 text-sm text-foreground transition-colors hover:bg-accent"
                   aria-label="Manage event notifications"
                 >
                   <BellOff className="size-4" />
